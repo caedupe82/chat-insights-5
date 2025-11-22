@@ -21,5 +21,3 @@ class Draw(DrawBase):
 
 class DrawResponse(Draw):
     pass
-
-from typing import Optional
