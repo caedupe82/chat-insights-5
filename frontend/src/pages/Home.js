@@ -1,0 +1,263 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Layout from '../components/Layout';
+import Card from '../components/Card';
+import LoadingSpinner from '../components/LoadingSpinner';
+import { cyclesAPI, quotasAPI, prizesAPI } from '../services/api';
+import { Calendar, TrendingUp, Trophy, CheckCircle, Clock, XCircle } from 'lucide-react';
+
+const Home = () => {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [cycleData, setCycleData] = useState(null);
+  const [myQuotas, setMyQuotas] = useState([]);
+  const [prizesInfo, setPrizesInfo] = useState(null);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      // Busca ciclo ativo
+      const cycleResponse = await cyclesAPI.getActive();
+      const cycle = cycleResponse.data;
+      setCycleData(cycle);
+
+      // Busca minhas cotas deste ciclo
+      const quotasResponse = await quotasAPI.getMyByCycle(cycle.id);
+      setMyQuotas(quotasResponse.data);
+
+      // Busca informações dos prêmios
+      const prizesResponse = await prizesAPI.getInfo(cycle.id);
+      setPrizesInfo(prizesResponse.data);
+
+    } catch (error) {
+      console.error('Erro ao carregar dados:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString('pt-BR');
+  };
+
+  const formatCurrency = (value) => {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    }).format(value);
+  };
+
+  const getStatusBadge = (status) => {
+    const statusConfig = {
+      paid: { icon: CheckCircle, text: 'COTA VALIDADA', color: 'bg-green-100 text-green-800 border-green-200' },
+      pending: { icon: Clock, text: 'COTA NÃO VALIDADA', color: 'bg-yellow-100 text-yellow-800 border-yellow-200' },
+      rejected: { icon: XCircle, text: 'COTA REJEITADA', color: 'bg-red-100 text-red-800 border-red-200' },
+      cancelled: { icon: XCircle, text: 'COTA CANCELADA', color: 'bg-gray-100 text-gray-800 border-gray-200' },
+    };
+
+    const config = statusConfig[status] || statusConfig.pending;
+    const Icon = config.icon;
+
+    return (
+      <span className={`inline-flex items-center space-x-1 px-3 py-1 rounded-full border text-xs font-semibold ${config.color}`}>
+        <Icon className="w-4 h-4" />
+        <span>{config.text}</span>
+      </span>
+    );
+  };
+
+  if (loading) {
+    return (
+      <Layout>
+        <LoadingSpinner text="Carregando informações do ciclo..." />
+      </Layout>
+    );
+  }
+
+  if (!cycleData) {
+    return (
+      <Layout>
+        <Card>
+          <p className="text-center text-gray-600">Nenhum ciclo ativo no momento.</p>
+        </Card>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      <div className="space-y-6">
+        {/* Primeira Linha: Ciclo + Datas Importantes */}
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* BLOCO 1: Info do Ciclo */}
+          <Card title={`📅 Ciclo #${cycleData.cycle_number}`}>
+            <div className="space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Mês de Referência:</span>
+                <span className="font-semibold text-gray-900">{cycleData.month_reference}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">ID do Ciclo:</span>
+                <span className="font-mono text-sm text-gray-900">#{cycleData.cycle_number}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Valor da Cota:</span>
+                <span className="text-xl font-bold text-green-600">
+                  {formatCurrency(cycleData.quota_price)}
+                </span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Status do Ciclo:</span>
+                <span className="inline-flex px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-semibold">
+                  {cycleData.status === 'active' ? '🟢 Ativo' : cycleData.status}
+                </span>
+              </div>
+            </div>
+          </Card>
+
+          {/* BLOCO 3: Datas Importantes */}
+          <Card title="📅 Datas Importantes">
+            <div className="space-y-3">
+              <div className="flex items-start space-x-2">
+                <Calendar className="w-5 h-5 text-blue-600 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm text-gray-600">Abertura do Sistema</p>
+                  <p className="font-semibold text-gray-900">{formatDate(cycleData.start_date)}</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-2">
+                <Calendar className="w-5 h-5 text-orange-600 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm text-gray-600">Fechamento do Sistema</p>
+                  <p className="font-semibold text-gray-900">{formatDate(cycleData.end_date)}</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-2">
+                <Calendar className="w-5 h-5 text-purple-600 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm text-gray-600">Limite para Escolher Dezenas</p>
+                  <p className="font-semibold text-gray-900">{formatDate(cycleData.picks_deadline)}</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-2">
+                <Calendar className="w-5 h-5 text-red-600 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm text-gray-600">Limite para Alterar Dezenas</p>
+                  <p className="font-semibold text-gray-900">{formatDate(cycleData.alter_deadline)}</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-2">
+                <Calendar className="w-5 h-5 text-green-600 mt-0.5" />
+                <div className="flex-1">
+                  <p className="text-sm text-gray-600">Data do Primeiro Sorteio</p>
+                  <p className="font-semibold text-gray-900">{formatDate(cycleData.first_draw_date)}</p>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        {/* Segunda Linha: Minhas Cotas */}
+        <Card title="🎫 Minhas Cotas">
+          {myQuotas.length === 0 ? (
+            <div className="text-center py-8">
+              <p className="text-gray-600 mb-4">Você ainda não possui cotas neste ciclo.</p>
+              <button
+                onClick={() => navigate('/meu-palpite')}
+                className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              >
+                🛒 Comprar Cota
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {myQuotas.map((quota, index) => (
+                <div key={quota.id} className="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                  <div className="flex justify-between items-center mb-2">
+                    <h3 className="font-semibold text-gray-900">Cota #{index + 1}</h3>
+                    {getStatusBadge(quota.payment_status)}
+                  </div>
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-gray-600">Pontuação:</span>
+                    <span className="text-xl font-bold text-blue-600">{quota.total_points} pts</span>
+                  </div>
+                  {quota.numbers && quota.numbers.length > 0 && (
+                    <div className="mt-3 pt-3 border-t border-gray-100">
+                      <p className="text-xs text-gray-500 mb-2">Números escolhidos:</p>
+                      <div className="flex flex-wrap gap-1">
+                        {quota.numbers.slice(0, 10).map(num => (
+                          <span key={num} className="inline-block px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">
+                            {num}
+                          </span>
+                        ))}
+                        {quota.numbers.length > 10 && (
+                          <span className="inline-block px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">
+                            +{quota.numbers.length - 10} mais
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
+
+        {/* Terceira Linha: Estatísticas */}
+        <Card title="📊 Estatísticas do Ciclo">
+          <div className="grid grid-cols-2 gap-6">
+            <div className="text-center p-4 bg-blue-50 rounded-lg">
+              <TrendingUp className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+              <p className="text-3xl font-bold text-blue-600">{cycleData.total_participants}</p>
+              <p className="text-sm text-gray-600">Total de Participantes</p>
+            </div>
+            <div className="text-center p-4 bg-green-50 rounded-lg">
+              <Trophy className="w-8 h-8 text-green-600 mx-auto mb-2" />
+              <p className="text-3xl font-bold text-green-600">{cycleData.quotas_sold}</p>
+              <p className="text-sm text-gray-600">Cotas Vendidas</p>
+            </div>
+          </div>
+        </Card>
+
+        {/* Quarta Linha: Valores dos Prêmios */}
+        <Card title="🏆 Valores dos Prêmios">
+          {prizesInfo && (
+            <div className="space-y-3">
+              <div className="bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                <div className="flex justify-between items-center">
+                  <span className="text-lg font-semibold text-gray-900">💰 MLP Total (85%)</span>
+                  <span className="text-2xl font-bold text-green-600">
+                    {formatCurrency(prizesInfo.mlp_value)}
+                  </span>
+                </div>
+                <p className="text-xs text-gray-600 mt-1">
+                  Arrecadado: {formatCurrency(prizesInfo.total_collected)}
+                </p>
+              </div>
+
+              {prizesInfo.prizes.map((prize) => (
+                <div key={prize.prize_type} className="flex justify-between items-center py-2 border-b border-gray-100">
+                  <div>
+                    <p className="font-medium text-gray-900">{prize.name}</p>
+                    <p className="text-xs text-gray-500">
+                      {prize.percentage}% • {prize.winner_nickname}
+                    </p>
+                  </div>
+                  <span className="text-lg font-bold text-green-600">
+                    {formatCurrency(prize.amount)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </Card>
+      </div>
+    </Layout>
+  );
+};
+
+export default Home;
