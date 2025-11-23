@@ -19,6 +19,8 @@ import LoadingSpinner from './components/LoadingSpinner';
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
 
+  console.log('ProtectedRoute - loading:', loading, 'isAuthenticated:', isAuthenticated);
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -28,6 +30,7 @@ const ProtectedRoute = ({ children }) => {
   }
 
   if (!isAuthenticated) {
+    console.log('Não autenticado, redirecionando para login');
     return <Navigate to="/login" replace />;
   }
 
