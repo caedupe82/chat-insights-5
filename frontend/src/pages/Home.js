@@ -33,7 +33,9 @@ const Home = () => {
       console.log('🎫 Buscando minhas cotas...');
       const quotasResponse = await quotasAPI.getMyByCycle(cycle.id);
       console.log('✅ Cotas carregadas:', quotasResponse.data);
-      setMyQuotas(quotasResponse.data);
+      // Filtra cotas canceladas
+      const activeQuotas = quotasResponse.data.filter(q => q.payment_status !== 'cancelled' && q.is_active);
+      setMyQuotas(activeQuotas);
 
       // Busca informações dos prêmios
       console.log('🏆 Buscando informações dos prêmios...');
