@@ -92,8 +92,28 @@ const Home = () => {
   }
   
   console.log('✅ Loading FALSE - renderizando página');
+  console.log('📊 Dados:', { cycleData, myQuotas, prizesInfo, error });
+
+  if (error) {
+    return (
+      <Layout>
+        <Card>
+          <div className="text-center py-8">
+            <p className="text-red-600 font-semibold mb-4">{error}</p>
+            <button
+              onClick={() => window.location.reload()}
+              className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+            >
+              Recarregar Página
+            </button>
+          </div>
+        </Card>
+      </Layout>
+    );
+  }
 
   if (!cycleData) {
+    console.log('⚠️ Nenhum ciclo ativo');
     return (
       <Layout>
         <Card>
