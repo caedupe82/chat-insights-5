@@ -9,10 +9,12 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [pendingQuotas, setPendingQuotas] = useState([]);
   const [validatedQuotas, setValidatedQuotas] = useState([]);
+  const [rejectedQuotas, setRejectedQuotas] = useState([]);
   const [rejectReason, setRejectReason] = useState({});
   const [processing, setProcessing] = useState({});
   const [searchPending, setSearchPending] = useState('');
   const [searchValidated, setSearchValidated] = useState('');
+  const [searchRejected, setSearchRejected] = useState('');
 
   useEffect(() => {
     fetchPendingQuotas();
