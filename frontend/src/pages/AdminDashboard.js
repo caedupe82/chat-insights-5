@@ -21,12 +21,13 @@ const AdminDashboard = () => {
   const fetchPendingQuotas = async () => {
     try {
       setLoading(true);
+      
       // Busca pagamentos pendentes que já têm upload
-      const response = await paymentsAPI.getPending();
+      const pendingResponse = await paymentsAPI.getPending();
       
       // Para cada pagamento, busca os dados da cota e usuário
-      const enrichedQuotas = await Promise.all(
-        response.data.map(async (payment) => {
+      const enrichedPending = await Promise.all(
+        pendingResponse.data.map(async (payment) => {
           const quotaResponse = await quotasAPI.getById(payment.quota_id);
           return {
             ...payment,
@@ -35,9 +36,25 @@ const AdminDashboard = () => {
         })
       );
       
-      setPendingQuotas(enrichedQuotas);
+      setPendingQuotas(enrichedPending);
+      
+      // Busca cotas validadas (pagas)
+      const paymentsResponse = await paymentsAPI.getMy();
+      const validatedPayments = paymentsResponse.data.filter(p => p.validation_status === 'approved');
+      
+      const enrichedValidated = await Promise.all(
+        validatedPayments.map(async (payment) => {
+          const quotaResponse = await quotasAPI.getById(payment.quota_id);
+          return {
+            ...payment,
+            quota: quotaResponse.data
+          };
+        })
+      );
+      
+      setValidatedQuotas(enrichedValidated);
     } catch (error) {
-      console.error('Erro ao buscar cotas pendentes:', error);
+      console.error('Erro ao buscar cotas:', error);
     } finally {
       setLoading(false);
     }
