@@ -15,15 +15,24 @@ const Login = () => {
     setError('');
     setLoading(true);
 
-    const result = await login(formData.email, formData.password);
+    try {
+      console.log('Iniciando login...', formData.email);
+      const result = await login(formData.email, formData.password);
+      console.log('Resultado do login:', result);
 
-    if (result.success) {
-      navigate('/');
-    } else {
-      setError(result.message);
+      if (result.success) {
+        console.log('Login bem-sucedido, redirecionando...');
+        navigate('/');
+      } else {
+        console.error('Login falhou:', result.message);
+        setError(result.message);
+      }
+    } catch (error) {
+      console.error('Erro no handleSubmit:', error);
+      setError('Erro inesperado ao fazer login. Tente novamente.');
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
