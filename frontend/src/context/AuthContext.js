@@ -36,18 +36,23 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
+      console.log('Tentando fazer login...', email);
       const response = await axios.post(`${API}/auth/login`, { email, password });
+      console.log('Resposta do login:', response.data);
+      
       const { access_token, user: userData } = response.data;
       
       localStorage.setItem('token', access_token);
       setToken(access_token);
       setUser(userData);
       
+      console.log('Login bem-sucedido!');
       return { success: true };
     } catch (error) {
+      console.error('Erro no login:', error);
       return {
         success: false,
-        message: error.response?.data?.detail || 'Erro ao fazer login'
+        message: error.response?.data?.detail || error.message || 'Erro ao fazer login'
       };
     }
   };
