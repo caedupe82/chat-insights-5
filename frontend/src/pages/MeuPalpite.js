@@ -29,7 +29,9 @@ const MeuPalpite = () => {
       setCycleData(cycle);
 
       const quotasResponse = await quotasAPI.getMyByCycle(cycle.id);
-      setMyQuotas(quotasResponse.data);
+      // Filtra cotas canceladas
+      const activeQuotas = quotasResponse.data.filter(q => q.payment_status !== 'cancelled' && q.is_active);
+      setMyQuotas(activeQuotas);
     } catch (error) {
       console.error('Erro ao carregar dados:', error);
     } finally {
