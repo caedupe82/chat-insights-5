@@ -10,6 +10,8 @@ const Layout = ({ children }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  
+  console.log('🎨 Layout renderizando - Usuário:', user?.nickname);
 
   const handleLogout = () => {
     logout();
