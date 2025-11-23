@@ -226,6 +226,14 @@ const MeuPalpite = () => {
                           : 'Escolha seus 20 números'}
                       </p>
                       
+                      {/* Motivo de recusa */}
+                      {quota.payment_status === 'rejected' && quota.payment?.admin_notes && (
+                        <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded">
+                          <p className="text-xs font-semibold text-red-800">❌ Motivo da Recusa:</p>
+                          <p className="text-xs text-red-700 mt-1">{quota.payment.admin_notes}</p>
+                        </div>
+                      )}
+                      
                       {/* Mostrar números salvos */}
                       {quota.numbers && quota.numbers.length === 20 && (
                         <div className="mt-3 pt-3 border-t border-gray-200">
