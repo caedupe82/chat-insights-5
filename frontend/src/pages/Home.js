@@ -81,12 +81,15 @@ const Home = () => {
   };
 
   if (loading) {
+    console.log('🔄 Estado de loading: TRUE - mostrando spinner');
     return (
       <Layout>
         <LoadingSpinner text="Carregando informações do ciclo..." />
       </Layout>
     );
   }
+  
+  console.log('✅ Loading FALSE - renderizando página');
 
   if (!cycleData) {
     return (
