@@ -49,14 +49,17 @@ export const AuthProvider = ({ children }) => {
       
       const { access_token, user: userData } = response.data;
       
+      // Salva token e dados do usuário
       localStorage.setItem('token', access_token);
       setToken(access_token);
       setUser(userData);
+      setLoading(false);
       
       console.log('Login bem-sucedido!');
       return { success: true };
     } catch (error) {
       console.error('Erro no login:', error);
+      setLoading(false);
       return {
         success: false,
         message: error.response?.data?.detail || error.message || 'Erro ao fazer login'
