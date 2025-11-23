@@ -60,6 +60,8 @@ const MeuPalpite = () => {
   const handleSelectQuota = (quota) => {
     setSelectedQuota(quota);
     setSelectedNumbers(quota.numbers || []);
+    // Se a cota já tem números salvos, não mostra a grid automaticamente
+    setShowGrid(!(quota.numbers && quota.numbers.length === 20));
   };
 
   const handleSaveNumbers = async () => {
