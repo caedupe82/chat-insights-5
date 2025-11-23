@@ -130,25 +130,38 @@ const AdminDashboard = () => {
   return (
     <Layout>
       <div className="space-y-6">
+        {/* Seção: Cotas Aguardando Validação */}
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">
             🎫 Cotas Aguardando Validação
           </h1>
-          <p className="text-gray-600">
-            Total: {pendingQuotas.length} cota(s) pendente(s)
-          </p>
+          <div className="flex items-center justify-between">
+            <p className="text-gray-600">
+              Total: {pendingQuotas.length} cota(s) pendente(s)
+            </p>
+            {/* Campo de Busca */}
+            <input
+              type="text"
+              placeholder="Buscar por apelido ou email..."
+              value={searchPending}
+              onChange={(e) => setSearchPending(e.target.value)}
+              className="w-80 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
         </div>
 
-        {pendingQuotas.length === 0 ? (
+        {filteredPending.length === 0 ? (
           <Card>
             <div className="text-center py-8">
               <Clock className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600">Nenhuma cota aguardando validação.</p>
+              <p className="text-gray-600">
+                {searchPending ? 'Nenhuma cota encontrada com esse critério.' : 'Nenhuma cota aguardando validação.'}
+              </p>
             </div>
           </Card>
         ) : (
           <div className="space-y-4">
-            {pendingQuotas.map((item, index) => (
+            {filteredPending.map((item, index) => (
               <Card key={item.id}>
                 <div className="grid grid-cols-12 gap-4 items-center">
                   {/* Sequência */}
