@@ -40,8 +40,7 @@ const AdminDashboard = () => {
       
       setPendingQuotas(enrichedPending);
       
-      // Busca todas as cotas validadas do ciclo ativo
-      // Como admin, busca todas as cotas de todos os usuários
+      // Busca todas as cotas validadas e recusadas do ciclo ativo
       const cyclesResponse = await cyclesAPI.getActive();
       const activeCycle = cyclesResponse.data;
       
@@ -49,18 +48,38 @@ const AdminDashboard = () => {
       try {
         const allQuotasResponse = await quotasAPI.getAllByCycle(activeCycle.id);
         const validatedQuotasData = allQuotasResponse.data.filter(q => q.payment_status === 'paid');
+        const rejectedQuotasData = allQuotasResponse.data.filter(q => q.payment_status === 'rejected');
         
-        // Busca informações de pagamento para cada cota validada
-        const enrichedValidated = await Promise.all(
-          validatedQuotasData.map(async (quota) => {
+        // Busca todos os pagamentos para obter informações de recusa
+        const allPaymentsResponse = await paymentsAPI.getMy(); // Será substituído por endpoint admin
+        
+        // Enriquecer cotas validadas
+        const enrichedValidated = validatedQuotasData.map(quota => ({
+          id: quota.id,
+          quota_id: quota.id,
+          user_nickname: quota.user_nickname || 'Desconhecido',
+          user_email: quota.user_id,
+          created_at: quota.purchase_date,
+          quota: quota
+        }));
+        
+        setValidatedQuotas(enrichedValidated);
+        
+        // Enriquecer cotas recusadas com informações de pagamento
+        const enrichedRejected = await Promise.all(
+          rejectedQuotasData.map(async (quota) => {
             try {
-              // Cria objeto com formato similar ao de pagamentos
+              // Busca o pagamento desta cota
+              const payment = allPaymentsResponse.data.find(p => p.quota_id === quota.id);
               return {
                 id: quota.id,
                 quota_id: quota.id,
                 user_nickname: quota.user_nickname || 'Desconhecido',
-                user_email: quota.user_id, // Será buscado depois
+                user_email: quota.user_id,
                 created_at: quota.purchase_date,
+                rejected_at: payment?.validated_at || null,
+                admin_notes: payment?.admin_notes || 'Sem motivo registrado',
+                validated_by: payment?.validated_by || 'Desconhecido',
                 quota: quota
               };
             } catch {
@@ -69,10 +88,11 @@ const AdminDashboard = () => {
           })
         );
         
-        setValidatedQuotas(enrichedValidated.filter(Boolean));
+        setRejectedQuotas(enrichedRejected.filter(Boolean));
       } catch (error) {
-        console.error('Erro ao buscar cotas validadas:', error);
+        console.error('Erro ao buscar cotas:', error);
         setValidatedQuotas([]);
+        setRejectedQuotas([]);
       }
     } catch (error) {
       console.error('Erro ao buscar cotas:', error);
