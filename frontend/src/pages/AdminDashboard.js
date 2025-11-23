@@ -101,6 +101,24 @@ const AdminDashboard = () => {
     return new Date(dateString).toLocaleString('pt-BR');
   };
 
+  // Filtrar cotas pendentes
+  const filteredPending = pendingQuotas.filter(item => {
+    const searchLower = searchPending.toLowerCase();
+    return (
+      item.user_nickname?.toLowerCase().includes(searchLower) ||
+      item.user_email?.toLowerCase().includes(searchLower)
+    );
+  });
+
+  // Filtrar cotas validadas
+  const filteredValidated = validatedQuotas.filter(item => {
+    const searchLower = searchValidated.toLowerCase();
+    return (
+      item.user_nickname?.toLowerCase().includes(searchLower) ||
+      item.user_email?.toLowerCase().includes(searchLower)
+    );
+  });
+
   if (loading) {
     return (
       <Layout>
