@@ -9,6 +9,7 @@ import { Calendar, TrendingUp, Trophy, CheckCircle, Clock, XCircle } from 'lucid
 const Home = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [cycleData, setCycleData] = useState(null);
   const [myQuotas, setMyQuotas] = useState([]);
   const [prizesInfo, setPrizesInfo] = useState(null);
