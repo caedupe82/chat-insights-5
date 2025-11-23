@@ -292,14 +292,27 @@ const MeuPalpite = () => {
                 />
 
                 <div className="flex space-x-4 mt-6">
-                  <button
-                    onClick={handleSaveNumbers}
-                    disabled={selectedNumbers.length !== 20}
-                    className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-                  >
-                    <Save className="w-5 h-5" />
-                    <span>Salvar Números</span>
-                  </button>
+                  {selectedQuota.numbers && selectedQuota.numbers.length === 20 ? (
+                    <>
+                      <button
+                        onClick={handleSaveNumbers}
+                        disabled={selectedNumbers.length !== 20}
+                        className="flex-1 bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                      >
+                        <CheckCircle className="w-5 h-5" />
+                        <span>Palpite Registrado - Clique para Alterar</span>
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={handleSaveNumbers}
+                      disabled={selectedNumbers.length !== 20}
+                      className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                    >
+                      <Save className="w-5 h-5" />
+                      <span>Salvar Números</span>
+                    </button>
+                  )}
                   <button
                     onClick={handleClearSelection}
                     className="bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors flex items-center space-x-2"
