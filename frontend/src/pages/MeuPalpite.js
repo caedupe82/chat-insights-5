@@ -76,6 +76,7 @@ const MeuPalpite = () => {
       setLoading(true);
       await quotasAPI.updateNumbers(selectedQuota.id, selectedNumbers);
       alert('✅ Números salvos com sucesso!');
+      setShowGrid(false); // Esconde a grid após salvar
       await fetchData();
     } catch (error) {
       alert('❌ Erro ao salvar números: ' + (error.response?.data?.detail || error.message));
