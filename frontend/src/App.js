@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Home from './pages/Home';
+import AdminDashboard from './pages/AdminDashboard';
 import MeuPalpite from './pages/MeuPalpite';
 import Resultados from './pages/Resultados';
 import Ranking from './pages/Ranking';
