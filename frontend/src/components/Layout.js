@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { 
-  Home, Target, BarChart3, Trophy, User, MessageCircle, FileText, LogOut, Menu, X 
+  Home, Target, BarChart3, Trophy, User, MessageCircle, FileText, LogOut, Menu, X, Shield 
 } from 'lucide-react';
 
 const Layout = ({ children }) => {
@@ -18,7 +18,8 @@ const Layout = ({ children }) => {
     navigate('/login');
   };
 
-  const menuItems = [
+  // Menu base para todos os usuários
+  const baseMenuItems = [
     { path: '/', icon: Home, label: 'Início' },
     { path: '/meu-palpite', icon: Target, label: 'Meu Palpite' },
     { path: '/resultados', icon: BarChart3, label: 'Resultados' },
@@ -27,6 +28,11 @@ const Layout = ({ children }) => {
     { path: '/suporte', icon: MessageCircle, label: 'Suporte' },
     { path: '/termos', icon: FileText, label: 'Termos de Uso' },
   ];
+
+  // Adiciona menu Admin se o usuário for admin
+  const menuItems = user?.role === 'admin' 
+    ? [{ path: '/admin', icon: Shield, label: '🛡️ Admin' }, ...baseMenuItems]
+    : baseMenuItems;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
