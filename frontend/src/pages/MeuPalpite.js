@@ -160,10 +160,20 @@ const MeuPalpite = () => {
         <Card>
           <button
             onClick={handleComprarCota}
-            className="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2"
+            disabled={loading}
+            className="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 disabled:bg-blue-400 disabled:cursor-not-allowed"
           >
-            <ShoppingCart className="w-6 h-6" />
-            <span>🛒 Comprar Nova Cota</span>
+            {loading ? (
+              <>
+                <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+                <span>Criando cota...</span>
+              </>
+            ) : (
+              <>
+                <ShoppingCart className="w-6 h-6" />
+                <span>🛒 Comprar Nova Cota</span>
+              </>
+            )}
           </button>
         </Card>
 
