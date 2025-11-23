@@ -32,7 +32,21 @@ const MeuPalpite = () => {
       const quotasResponse = await quotasAPI.getMyByCycle(cycle.id);
       // Filtra cotas canceladas
       const activeQuotas = quotasResponse.data.filter(q => q.payment_status !== 'cancelled' && q.is_active);
-      setMyQuotas(activeQuotas);
+      
+      // Busca informações de pagamento para cada cota
+      const quotasWithPayments = await Promise.all(
+        activeQuotas.map(async (quota) => {
+          try {
+            const paymentsResponse = await paymentsAPI.getMy();
+            const payment = paymentsResponse.data.find(p => p.quota_id === quota.id);
+            return { ...quota, payment };
+          } catch {
+            return quota;
+          }
+        })
+      );
+      
+      setMyQuotas(quotasWithPayments);
     } catch (error) {
       console.error('Erro ao carregar dados:', error);
     } finally {
