@@ -10,6 +10,7 @@ import { ShoppingCart, Ticket, Save, RotateCcw, Trash2, Upload, CheckCircle, Clo
 const MeuPalpite = () => {
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
+  const [creatingQuota, setCreatingQuota] = useState(false);
   const [cycleData, setCycleData] = useState(null);
   const [myQuotas, setMyQuotas] = useState([]);
   const [selectedQuota, setSelectedQuota] = useState(null);
