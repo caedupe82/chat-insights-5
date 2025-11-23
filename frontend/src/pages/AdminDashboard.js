@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Layout from '../components/Layout';
 import Card from '../components/Card';
 import LoadingSpinner from '../components/LoadingSpinner';
-import { quotasAPI, paymentsAPI } from '../services/api';
+import { cyclesAPI, quotasAPI, paymentsAPI } from '../services/api';
 import { CheckCircle, XCircle, Clock } from 'lucide-react';
 
 const AdminDashboard = () => {
