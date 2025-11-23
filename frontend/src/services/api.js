@@ -33,7 +33,7 @@ export const cyclesAPI = {
 
 // Quotas
 export const quotasAPI = {
-  create: (cycleId, userId) => api.post('/quotas', { cycle_id: cycleId, user_id: userId }),
+  create: (cycleId, userId) => api.post('/quotas/', { cycle_id: cycleId, user_id: userId }),
   getMy: () => api.get('/quotas/my'),
   getMyByCycle: (cycleId) => api.get(`/quotas/my/cycle/${cycleId}`),
   getById: (id) => api.get(`/quotas/${id}`),
