@@ -4,9 +4,11 @@ import Card from '../components/Card';
 import LoadingSpinner from '../components/LoadingSpinner';
 import NumberGrid from '../components/NumberGrid';
 import { cyclesAPI, quotasAPI, paymentsAPI } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import { ShoppingCart, Ticket, Save, RotateCcw, Trash2, Upload, CheckCircle, Clock, XCircle } from 'lucide-react';
 
 const MeuPalpite = () => {
+  const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [cycleData, setCycleData] = useState(null);
   const [myQuotas, setMyQuotas] = useState([]);
