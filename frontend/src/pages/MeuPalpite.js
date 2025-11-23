@@ -37,14 +37,16 @@ const MeuPalpite = () => {
   };
 
   const handleComprarCota = async () => {
-    if (!cycleData) return;
+    if (!cycleData || !user) return;
 
     try {
       setLoading(true);
-      await quotasAPI.create(cycleData.id);
+      console.log('Criando cota para usuário:', user.id, 'ciclo:', cycleData.id);
+      await quotasAPI.create(cycleData.id, user.id);
       alert('✅ Cota criada com sucesso! Agora faça o upload do comprovante PIX.');
       await fetchData();
     } catch (error) {
+      console.error('Erro ao criar cota:', error);
       alert('❌ Erro ao criar cota: ' + (error.response?.data?.detail || error.message));
     } finally {
       setLoading(false);
