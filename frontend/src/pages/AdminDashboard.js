@@ -38,21 +38,40 @@ const AdminDashboard = () => {
       
       setPendingQuotas(enrichedPending);
       
-      // Busca cotas validadas (pagas)
-      const paymentsResponse = await paymentsAPI.getMy();
-      const validatedPayments = paymentsResponse.data.filter(p => p.validation_status === 'approved');
+      // Busca todas as cotas validadas do ciclo ativo
+      // Como admin, busca todas as cotas de todos os usuários
+      const cyclesResponse = await cyclesAPI.getActive();
+      const activeCycle = cyclesResponse.data;
       
-      const enrichedValidated = await Promise.all(
-        validatedPayments.map(async (payment) => {
-          const quotaResponse = await quotasAPI.getById(payment.quota_id);
-          return {
-            ...payment,
-            quota: quotaResponse.data
-          };
-        })
-      );
-      
-      setValidatedQuotas(enrichedValidated);
+      // Busca todas as cotas do ciclo (endpoint admin)
+      try {
+        const allQuotasResponse = await quotasAPI.getAllByCycle(activeCycle.id);
+        const validatedQuotasData = allQuotasResponse.data.filter(q => q.payment_status === 'paid');
+        
+        // Busca informações de pagamento para cada cota validada
+        const enrichedValidated = await Promise.all(
+          validatedQuotasData.map(async (quota) => {
+            try {
+              // Cria objeto com formato similar ao de pagamentos
+              return {
+                id: quota.id,
+                quota_id: quota.id,
+                user_nickname: quota.user_nickname || 'Desconhecido',
+                user_email: quota.user_id, // Será buscado depois
+                created_at: quota.purchase_date,
+                quota: quota
+              };
+            } catch {
+              return null;
+            }
+          })
+        );
+        
+        setValidatedQuotas(enrichedValidated.filter(Boolean));
+      } catch (error) {
+        console.error('Erro ao buscar cotas validadas:', error);
+        setValidatedQuotas([]);
+      }
     } catch (error) {
       console.error('Erro ao buscar cotas:', error);
     } finally {
