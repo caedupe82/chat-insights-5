@@ -38,9 +38,18 @@ const Register = () => {
       return;
     }
 
+    // Validação de telefone (formato brasileiro)
+    const phoneRegex = /^\(\d{2}\)\s?\d{4,5}-?\d{4}$/;
+    if (!phoneRegex.test(formData.phone)) {
+      setError('Telefone inválido. Use o formato: (00) 00000-0000');
+      return;
+    }
+
     setLoading(true);
 
     const { confirmPassword, ...dataToSend } = formData;
+    // Converte apelido para maiúsculas
+    dataToSend.nickname = dataToSend.nickname.toUpperCase();
     const result = await register(dataToSend);
 
     if (result.success) {
