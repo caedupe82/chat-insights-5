@@ -210,24 +210,17 @@ const MeuPalpite = () => {
                       
                       {/* Mostrar números salvos */}
                       {quota.numbers && quota.numbers.length === 20 && (
-                        <div className="mt-3 p-3 bg-white rounded-lg border border-gray-200">
-                          <div className="grid grid-cols-10 gap-1 mb-2">
-                            {quota.numbers.map((num) => (
-                              <div
-                                key={num}
-                                className="aspect-square rounded bg-blue-100 text-blue-800 font-semibold text-xs flex items-center justify-center"
-                              >
-                                {num}
-                              </div>
-                            ))}
-                          </div>
+                        <div className="mt-3 pt-3 border-t border-gray-200">
+                          <p className="text-xs text-gray-600 mb-2">
+                            <span className="font-semibold">Números:</span> {quota.numbers.sort((a, b) => a - b).join(', ')}
+                          </p>
                           {quota.numbers_saved_at && (
                             <p className="text-xs text-gray-500">
                               ✅ Salvo em: {new Date(quota.numbers_saved_at).toLocaleString('pt-BR')}
                             </p>
                           )}
                           {quota.numbers_altered_at && (
-                            <p className="text-xs text-orange-600 mt-1">
+                            <p className="text-xs text-orange-600">
                               🔄 Alterado em: {new Date(quota.numbers_altered_at).toLocaleString('pt-BR')}
                             </p>
                           )}
