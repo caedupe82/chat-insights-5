@@ -19,22 +19,33 @@ const Home = () => {
 
   const fetchData = async () => {
     try {
+      console.log('🔄 Iniciando carregamento da página inicial...');
+      
       // Busca ciclo ativo
+      console.log('📅 Buscando ciclo ativo...');
       const cycleResponse = await cyclesAPI.getActive();
       const cycle = cycleResponse.data;
+      console.log('✅ Ciclo carregado:', cycle);
       setCycleData(cycle);
 
       // Busca minhas cotas deste ciclo
+      console.log('🎫 Buscando minhas cotas...');
       const quotasResponse = await quotasAPI.getMyByCycle(cycle.id);
+      console.log('✅ Cotas carregadas:', quotasResponse.data);
       setMyQuotas(quotasResponse.data);
 
       // Busca informações dos prêmios
+      console.log('🏆 Buscando informações dos prêmios...');
       const prizesResponse = await prizesAPI.getInfo(cycle.id);
+      console.log('✅ Prêmios carregados:', prizesResponse.data);
       setPrizesInfo(prizesResponse.data);
 
+      console.log('✅ Página inicial carregada com sucesso!');
     } catch (error) {
-      console.error('Erro ao carregar dados:', error);
+      console.error('❌ Erro ao carregar dados da página inicial:', error);
+      console.error('Detalhes do erro:', error.response?.data || error.message);
     } finally {
+      console.log('🏁 Finalizando carregamento...');
       setLoading(false);
     }
   };
