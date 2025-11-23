@@ -39,6 +39,7 @@ export const quotasAPI = {
   getById: (id) => api.get(`/quotas/${id}`),
   updateNumbers: (id, numbers) => api.put(`/quotas/${id}/numbers`, { numbers }),
   delete: (id) => api.delete(`/quotas/${id}`),
+  getAllByCycle: (cycleId) => api.get(`/quotas/cycle/${cycleId}/all`),
 };
 
 // Payments
