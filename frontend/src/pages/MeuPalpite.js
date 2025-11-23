@@ -197,16 +197,42 @@ const MeuPalpite = () => {
                   onClick={() => handleSelectQuota(quota)}
                 >
                   <div className="flex justify-between items-start mb-3">
-                    <div>
+                    <div className="flex-1">
                       <h3 className="font-semibold text-gray-900 flex items-center space-x-2">
                         <Ticket className="w-5 h-5" />
                         <span>Cota #{index + 1}</span>
                       </h3>
                       <p className="text-sm text-gray-500 mt-1">
                         {quota.numbers && quota.numbers.length === 20
-                          ? `${quota.numbers.length} números escolhidos`
+                          ? '20 números escolhidos'
                           : 'Escolha seus 20 números'}
                       </p>
+                      
+                      {/* Mostrar números salvos */}
+                      {quota.numbers && quota.numbers.length === 20 && (
+                        <div className="mt-3 p-3 bg-white rounded-lg border border-gray-200">
+                          <div className="grid grid-cols-10 gap-1 mb-2">
+                            {quota.numbers.map((num) => (
+                              <div
+                                key={num}
+                                className="aspect-square rounded bg-blue-100 text-blue-800 font-semibold text-xs flex items-center justify-center"
+                              >
+                                {num}
+                              </div>
+                            ))}
+                          </div>
+                          {quota.numbers_saved_at && (
+                            <p className="text-xs text-gray-500">
+                              ✅ Salvo em: {new Date(quota.numbers_saved_at).toLocaleString('pt-BR')}
+                            </p>
+                          )}
+                          {quota.numbers_altered_at && (
+                            <p className="text-xs text-orange-600 mt-1">
+                              🔄 Alterado em: {new Date(quota.numbers_altered_at).toLocaleString('pt-BR')}
+                            </p>
+                          )}
+                        </div>
+                      )}
                     </div>
                     {getStatusBadge(quota.payment_status)}
                   </div>
