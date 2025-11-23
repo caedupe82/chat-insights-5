@@ -11,28 +11,35 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('token'));
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (token) {
-      fetchCurrentUser();
-    } else {
-      setLoading(false);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
-
-  const fetchCurrentUser = async () => {
+  const fetchCurrentUser = async (authToken) => {
     try {
+      console.log('Buscando dados do usuário...');
       const response = await axios.get(`${API}/auth/me`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${authToken}` }
       });
+      console.log('Usuário carregado:', response.data);
       setUser(response.data);
+      setLoading(false);
     } catch (error) {
       console.error('Erro ao buscar usuário:', error);
       logout();
-    } finally {
-      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const initAuth = async () => {
+      const storedToken = localStorage.getItem('token');
+      if (storedToken) {
+        setToken(storedToken);
+        await fetchCurrentUser(storedToken);
+      } else {
+        setLoading(false);
+      }
+    };
+    
+    initAuth();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const login = async (email, password) => {
     try {
