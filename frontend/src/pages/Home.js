@@ -45,6 +45,7 @@ const Home = () => {
     } catch (error) {
       console.error('❌ Erro ao carregar dados da página inicial:', error);
       console.error('Detalhes do erro:', error.response?.data || error.message);
+      setError('Erro ao carregar dados. Por favor, tente novamente.');
     } finally {
       console.log('🏁 Finalizando carregamento...');
       setLoading(false);
