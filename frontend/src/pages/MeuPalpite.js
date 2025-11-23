@@ -15,6 +15,7 @@ const MeuPalpite = () => {
   const [myQuotas, setMyQuotas] = useState([]);
   const [selectedQuota, setSelectedQuota] = useState(null);
   const [selectedNumbers, setSelectedNumbers] = useState([]);
+  const [showGrid, setShowGrid] = useState(false);
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [uploadData, setUploadData] = useState({ payerName: '', file: null });
 
