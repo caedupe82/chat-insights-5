@@ -38,7 +38,6 @@ export const AuthProvider = ({ children }) => {
     };
     
     initAuth();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const login = async (email, password) => {
