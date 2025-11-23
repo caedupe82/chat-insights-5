@@ -268,56 +268,60 @@ const MeuPalpite = () => {
 
         {/* Grid de Números */}
         {selectedQuota && (
-          <Card title={`Escolha seus 20 números - Cota selecionada`}>
+          <Card>
             {selectedQuota.payment_status !== 'paid' ? (
-              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                 <p className="text-sm text-yellow-800">
                   ⚠️ Esta cota ainda não foi validada. Complete o pagamento para poder escolher os números.
                 </p>
               </div>
             ) : (
               <>
-                <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                  {getStatusBadge(selectedQuota.payment_status)}
-                </div>
+                {/* Se não está mostrando a grid E já tem números salvos, mostra botão para alterar */}
+                {!showGrid && selectedQuota.numbers && selectedQuota.numbers.length === 20 ? (
+                  <div className="text-center py-6">
+                    <p className="text-gray-600 mb-4">
+                      ✅ Seus números foram salvos com sucesso!
+                    </p>
+                    <button
+                      onClick={() => setShowGrid(true)}
+                      className="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                    >
+                      Alterar Dezenas
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                      Escolha seus 20 números (1-80)
+                    </h3>
 
-                <NumberGrid
-                  selectedNumbers={selectedNumbers}
-                  onToggle={setSelectedNumbers}
-                  maxSelection={20}
-                  disabled={false}
-                />
+                    <NumberGrid
+                      selectedNumbers={selectedNumbers}
+                      onToggle={setSelectedNumbers}
+                      maxSelection={20}
+                      disabled={false}
+                    />
 
-                <div className="flex space-x-4 mt-6">
-                  {selectedQuota.numbers && selectedQuota.numbers.length === 20 ? (
-                    <>
+                    <div className="flex space-x-4 mt-6">
                       <button
                         onClick={handleSaveNumbers}
                         disabled={selectedNumbers.length !== 20}
-                        className="flex-1 bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                        className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
                       >
-                        <CheckCircle className="w-5 h-5" />
-                        <span>Palpite Registrado - Clique para Alterar</span>
+                        <Save className="w-5 h-5" />
+                        <span>Salvar Números</span>
                       </button>
-                    </>
-                  ) : (
-                    <button
-                      onClick={handleSaveNumbers}
-                      disabled={selectedNumbers.length !== 20}
-                      className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-                    >
-                      <Save className="w-5 h-5" />
-                      <span>Salvar Números</span>
-                    </button>
-                  )}
-                  <button
-                    onClick={handleClearSelection}
-                    className="bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors flex items-center space-x-2"
-                  >
-                    <RotateCcw className="w-5 h-5" />
-                    <span>Limpar</span>
-                  </button>
-                </div>
+                      <button
+                        onClick={handleClearSelection}
+                        className="bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors flex items-center space-x-2"
+                      >
+                        <RotateCcw className="w-5 h-5" />
+                        <span>Limpar</span>
+                      </button>
+                    </div>
+                  </>
+                )}
               </>
             )}
           </Card>
