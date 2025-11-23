@@ -232,6 +232,15 @@ const Home = () => {
                     <h3 className="font-semibold text-gray-900">Cota #{index + 1}</h3>
                     {getStatusBadge(quota.payment_status)}
                   </div>
+                  
+                  {/* Motivo de recusa */}
+                  {quota.payment_status === 'rejected' && quota.payment?.admin_notes && (
+                    <div className="mb-3 p-3 bg-red-50 border border-red-200 rounded-lg">
+                      <p className="text-xs font-semibold text-red-800 mb-1">❌ Motivo da Recusa:</p>
+                      <p className="text-sm text-red-700">{quota.payment.admin_notes}</p>
+                    </div>
+                  )}
+                  
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-gray-600">Pontuação:</span>
                     <span className="text-xl font-bold text-blue-600">{quota.total_points} pts</span>
