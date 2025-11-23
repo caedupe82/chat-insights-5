@@ -222,21 +222,21 @@ const Home = () => {
                     <span className="text-gray-600">Pontuação:</span>
                     <span className="text-xl font-bold text-blue-600">{quota.total_points} pts</span>
                   </div>
-                  {quota.numbers && quota.numbers.length > 0 && (
+                  {quota.numbers && quota.numbers.length === 20 && (
                     <div className="mt-3 pt-3 border-t border-gray-100">
-                      <p className="text-xs text-gray-500 mb-2">Números escolhidos:</p>
-                      <div className="flex flex-wrap gap-1">
-                        {quota.numbers.slice(0, 10).map(num => (
-                          <span key={num} className="inline-block px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">
-                            {num}
-                          </span>
-                        ))}
-                        {quota.numbers.length > 10 && (
-                          <span className="inline-block px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">
-                            +{quota.numbers.length - 10} mais
-                          </span>
-                        )}
-                      </div>
+                      <p className="text-xs text-gray-600 mb-2">
+                        <span className="font-semibold">Números escolhidos:</span> {quota.numbers.sort((a, b) => a - b).join(', ')}
+                      </p>
+                      {quota.numbers_saved_at && (
+                        <p className="text-xs text-gray-500">
+                          ✅ Salvo em: {new Date(quota.numbers_saved_at).toLocaleString('pt-BR')}
+                        </p>
+                      )}
+                      {quota.numbers_altered_at && (
+                        <p className="text-xs text-orange-600">
+                          🔄 Alterado em: {new Date(quota.numbers_altered_at).toLocaleString('pt-BR')}
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
