@@ -8,8 +8,11 @@ import { CheckCircle, XCircle, Clock } from 'lucide-react';
 const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [pendingQuotas, setPendingQuotas] = useState([]);
+  const [validatedQuotas, setValidatedQuotas] = useState([]);
   const [rejectReason, setRejectReason] = useState({});
   const [processing, setProcessing] = useState({});
+  const [searchPending, setSearchPending] = useState('');
+  const [searchValidated, setSearchValidated] = useState('');
 
   useEffect(() => {
     fetchPendingQuotas();
